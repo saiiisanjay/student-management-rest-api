@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "Student Management REST API",
+    "description": "CRUD and health-check requests for the Week 3 Student Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Create Student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  const body = pm.response.json();",
+              "  if (body.data && body.data.id) pm.collectionVariables.set('studentId', body.data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Asha\",\n  \"last_name\": \"Kumar\",\n  \"email\": \"asha.kumar@example.com\",\n  \"phone\": \"+91-9876543210\",\n  \"date_of_birth\": \"2004-05-12\",\n  \"gender\": \"female\",\n  \"course\": \"Computer Science\",\n  \"enrollment_date\": \"2026-01-15\",\n  \"status\": \"active\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "List Students (pagination and filters)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?page=1&limit=10&status=active"
+      }
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Update Student (replace)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Asha\",\n  \"last_name\": \"Kumar\",\n  \"email\": \"asha.kumar@example.com\",\n  \"phone\": \"+91-9876543210\",\n  \"date_of_birth\": \"2004-05-12\",\n  \"gender\": \"female\",\n  \"course\": \"Information Technology\",\n  \"enrollment_date\": \"2026-01-15\",\n  \"status\": \"active\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    }
+  ]
+}
